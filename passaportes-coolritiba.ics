@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coolritiba//Festival//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:passaportes-2027@festivalcoolritiba
+DTSTAMP:20261209T120000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+RRULE:FREQ=DAILY;COUNT=3
+SUMMARY:Venda exclusiva dos passaportes — Coolritiba 2027
+DESCRIPTION:11\, 12 e 13 de dezembro\, das 12h às 23h59\, enquanto
+  houver ingressos. Venda somente pela Sympla.
+URL:https://www.instagram.com/reel/DgvdqHmTKOA/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
