@@ -290,22 +290,31 @@ const canRotateLineup = () => canObserveLineup && lineupMobile.matches && canMov
 const shouldRotateLineup = () => canRotateLineup() && lineupVisible && !lineupPaused &&
   !document.hidden && !sheet.open && !document.activeElement?.matches(".artist-list a:focus-visible");
 
+function clearLineupTimer() {
+  clearTimeout(lineupTimer);
+  lineupTimer = 0;
+}
+
 function scheduleLineup() {
   lineupPause.hidden = !canRotateLineup();
   if (!shouldRotateLineup()) {
-    clearTimeout(lineupTimer);
-    lineupTimer = 0;
+    clearLineupTimer();
     return;
   }
   if (lineupTimer) return;
-  lineupTimer = setTimeout(() => {
+  const nextIndex = (lineupIndex + 1) % artists.length;
+  const entry = artists[nextIndex];
+  const ready = loadPortrait(entry);
+  const timer = setTimeout(async () => {
+    if (shouldRotateLineup()) {
+      lineupIndex = nextIndex;
+      await usePortrait(entry, entry.querySelector("a"), { timer, ready });
+    }
+    if (lineupTimer !== timer) return;
     lineupTimer = 0;
-    if (!shouldRotateLineup()) return;
-    lineupIndex = (lineupIndex + 1) % artists.length;
-    const entry = artists[lineupIndex];
-    usePortrait(entry, entry.querySelector("a"), true);
     scheduleLineup();
   }, 2000);
+  lineupTimer = timer;
 }
 
 lineupPause.addEventListener("click", () => {
@@ -327,17 +336,28 @@ for (const preference of [lineupMobile, reduced, reducedData, connection]) {
 document.addEventListener("visibilitychange", scheduleLineup);
 scheduleLineup();
 
-async function usePortrait(entry, link, automatic = false) {
-  const request = ++previewRequest;
-  if (!automatic) lineupIndex = artists.indexOf(entry);
-  if (lineupPortrait.dataset.preview === entry.dataset.artist) return;
+async function loadPortrait(entry) {
   const original = cards.get(entry.dataset.artist)?.querySelector("img[src], image[href]");
   if (!original) return;
   const portrait = new Image();
   portrait.alt = "";
   portrait.src = original.getAttribute("src") || original.getAttribute("href");
   try { await portrait.decode(); } catch { return; }
-  if (request !== previewRequest || (automatic && !shouldRotateLineup())) return;
+  return portrait;
+}
+
+async function usePortrait(entry, link, rotation) {
+  const request = ++previewRequest;
+  if (!rotation) {
+    lineupIndex = artists.indexOf(entry);
+    clearLineupTimer();
+  }
+  const isCurrent = lineupPortrait.dataset.preview === entry.dataset.artist;
+  const portrait = isCurrent ? null : await (rotation?.ready ?? loadPortrait(entry));
+  if (request !== previewRequest) return;
+  if (rotation && (lineupTimer !== rotation.timer || !shouldRotateLineup())) return;
+  if (!rotation) scheduleLineup();
+  if (!portrait) return;
   const outgoing = [...picture.children]
     .map(image => ({ image, opacity: Number(getComputedStyle(image).opacity) }))
     .sort((a, b) => b.opacity - a.opacity)[0];
