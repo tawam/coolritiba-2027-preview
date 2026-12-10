@@ -1,0 +1,14 @@
+.icon-arrow, .artist-list a::after {
+  display: inline-block;
+  flex: none;
+  width: .78em;
+  height: .78em;
+  vertical-align: .02em;
+  background: currentColor;
+  clip-path: polygon(26% 0, 100% 0, 100% 74%, 84% 74%, 84% 27%, 12% 100%, 0 88%, 73% 16%, 26% 16%);
+}
+.icon-arrow-down { transform: scaleY(-1); }
+.icon-arrow-swap {
+  width: 1.32em;
+  clip-path: polygon(19% 12%, 26% 24%, 13% 42%, 87% 42%, 74% 24%, 81% 12%, 100% 50%, 81% 88%, 74% 76%, 87% 58%, 13% 58%, 26% 76%, 19% 88%, 0% 50%);
+}
