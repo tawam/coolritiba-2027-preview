@@ -395,7 +395,7 @@ for (const entry of artists) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    usePortrait(entry, link);
+    if (lineupMobile.matches) usePortrait(entry, link);
     showArtist(entry, link, card);
   });
 }
