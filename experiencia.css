@@ -388,6 +388,8 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
 }
 .artist-list a::after { content: ""; align-self: center; font-size: .46em; }
 .artist-list a:is(:hover,:focus-visible) { color: #8a1b60; padding-inline-start: .14em; }
+.lineup-display { position: relative; min-width: 0; }
+.lineup-pause { position: absolute; right: 12px; bottom: 12px; }
 .lineup-portrait {
   --portrait-ground: #286979;
   position: relative;
@@ -516,7 +518,8 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   .junction-person { inset: 12% -10% -8% 20%; opacity: .25; }
   .junction-ticket { top: 23%; right: 0; width: 31vw; opacity: .23; border-width: 1px; }
   .lineup-grid { grid-template-columns: 1fr; }
-  .lineup-portrait { width: min(79%,360px); justify-self: end; aspect-ratio: 1.22; }
+  .lineup-display { width: min(79%,360px); justify-self: center; }
+  .lineup-portrait { aspect-ratio: 1.22; }
   .lineup-picture { inset: 6% 4% -7%; }
   .visit-layout, .follow-grid { grid-template-columns: 1fr; }
   .follow-grid { gap: 26px; }

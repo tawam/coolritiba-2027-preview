@@ -275,12 +275,61 @@ const sheetArt = sheet.querySelector(".sheet-art");
 const lineupPortrait = document.querySelector(".lineup-portrait");
 const picture = lineupPortrait.querySelector(".lineup-picture");
 const caption = lineupPortrait.querySelector("figcaption");
+const lineupPause = document.querySelector(".lineup-pause");
+const lineupMobile = matchMedia("(max-width: 640px)");
+const canObserveLineup = "IntersectionObserver" in window;
+let lineupIndex = artists.findIndex(entry => entry.dataset.artist === lineupPortrait.dataset.preview);
+let lineupVisible = false;
+let lineupPaused = false;
+let lineupTimer = 0;
 let previewRequest = 0;
 let opener = null;
 let fades = [];
 
-async function usePortrait(entry, link) {
+const canRotateLineup = () => canObserveLineup && lineupMobile.matches && canMove() && artists.length > 1;
+const shouldRotateLineup = () => canRotateLineup() && lineupVisible && !lineupPaused &&
+  !document.hidden && !sheet.open && !document.activeElement?.matches(".artist-list a:focus-visible");
+
+function scheduleLineup() {
+  lineupPause.hidden = !canRotateLineup();
+  if (!shouldRotateLineup()) {
+    clearTimeout(lineupTimer);
+    lineupTimer = 0;
+    return;
+  }
+  if (lineupTimer) return;
+  lineupTimer = setTimeout(() => {
+    lineupTimer = 0;
+    if (!shouldRotateLineup()) return;
+    lineupIndex = (lineupIndex + 1) % artists.length;
+    const entry = artists[lineupIndex];
+    usePortrait(entry, entry.querySelector("a"), true);
+    scheduleLineup();
+  }, 2000);
+}
+
+lineupPause.addEventListener("click", () => {
+  lineupPaused = !lineupPaused;
+  lineupPause.setAttribute("aria-pressed", String(lineupPaused));
+  lineupPause.firstElementChild.textContent = lineupPaused ? "▶" : "Ⅱ";
+  scheduleLineup();
+});
+if (canObserveLineup) {
+  const lineupObserver = new IntersectionObserver(([entry]) => {
+    lineupVisible = entry.isIntersecting && entry.intersectionRatio >= .35;
+    scheduleLineup();
+  }, { threshold: .35 });
+  lineupObserver.observe(lineupPortrait);
+}
+for (const preference of [lineupMobile, reduced, reducedData, connection]) {
+  preference?.addEventListener?.("change", scheduleLineup);
+}
+document.addEventListener("visibilitychange", scheduleLineup);
+scheduleLineup();
+
+async function usePortrait(entry, link, automatic = false) {
   const request = ++previewRequest;
+  if (!automatic) lineupIndex = artists.indexOf(entry);
   if (lineupPortrait.dataset.preview === entry.dataset.artist) return;
   const original = cards.get(entry.dataset.artist)?.querySelector("img[src], image[href]");
   if (!original) return;
@@ -288,7 +337,7 @@ async function usePortrait(entry, link) {
   portrait.alt = "";
   portrait.src = original.getAttribute("src") || original.getAttribute("href");
   try { await portrait.decode(); } catch { return; }
-  if (request !== previewRequest) return;
+  if (request !== previewRequest || (automatic && !shouldRotateLineup())) return;
   const outgoing = [...picture.children]
     .map(image => ({ image, opacity: Number(getComputedStyle(image).opacity) }))
     .sort((a, b) => b.opacity - a.opacity)[0];
@@ -327,12 +376,17 @@ function showArtist(entry, link, card, trigger = link) {
   sheetArt.replaceChildren(art);
   sheet.showModal();
   root.classList.add("sheet-open");
+  scheduleLineup();
 }
 const hasArtistDialog = typeof sheet.showModal === "function";
 for (const entry of artists) {
   const link = entry.querySelector("a");
   const card = cards.get(entry.dataset.artist);
-  link.addEventListener("focus", () => usePortrait(entry, link));
+  link.addEventListener("focus", () => {
+    usePortrait(entry, link);
+    scheduleLineup();
+  });
+  link.addEventListener("blur", () => queueMicrotask(scheduleLineup));
   link.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse" && finePointer.matches) usePortrait(entry, link);
   });
@@ -341,6 +395,7 @@ for (const entry of artists) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
+    usePortrait(entry, link);
     showArtist(entry, link, card);
   });
 }
@@ -353,6 +408,7 @@ sheet.addEventListener("click", event => {
 sheet.addEventListener("close", () => {
   root.classList.remove("sheet-open");
   opener?.focus({ preventScroll: true });
+  scheduleLineup();
 });
 for (const work of document.querySelectorAll(".headline-work")) {
   const surface = work.querySelector(".work-stage");
