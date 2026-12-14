@@ -209,7 +209,6 @@ function queueFinale() {
     }
     finaleScene.style.setProperty("--finale-x", x.toFixed(3));
     finaleScene.style.setProperty("--finale-y", y.toFixed(3));
-    finaleScene.dispatchEvent(new CustomEvent("poster-parallax", { detail: [x, y] }));
   });
 }
 finaleScene.addEventListener("pointermove", event => {
@@ -449,7 +448,6 @@ for (const work of document.querySelectorAll(".headline-work")) {
   control.addEventListener("click", () => {
     const lit = work.toggleAttribute("data-lit");
     control.setAttribute("aria-pressed", String(lit));
-    surface.dispatchEvent(new Event("poster-palette"));
   });
   let position = null;
   let workFrame = 0;
@@ -460,7 +458,6 @@ for (const work of document.querySelectorAll(".headline-work")) {
       workFrame = 0;
       surface.style.setProperty("--work-x", coords[0].toFixed(3));
       surface.style.setProperty("--work-y", coords[1].toFixed(3));
-      surface.dispatchEvent(new CustomEvent("poster-parallax", { detail: coords }));
     });
   }
   surface.addEventListener("pointerenter", () => { position = surface.getBoundingClientRect(); });
@@ -470,34 +467,13 @@ for (const work of document.querySelectorAll(".headline-work")) {
       clamp(2 * (event.clientY - position.top) / position.height - 1,-1,1)];
     requestWorkPaint();
   });
-  surface.addEventListener("pointerleave", () => {
+  function resetWorkPointer() {
     coords = [0, 0];
     position = null;
     requestWorkPaint();
-  });
-}
-
-if ("IntersectionObserver" in window && "WebGL2RenderingContext" in window) {
-  const targets = document.querySelectorAll(".headline-works, [data-volume]");
-  const inRange = new Set();
-  let volumeRequested = false;
-  const loadVolumes = () => {
-    if (volumeRequested || !inRange.size || !canMove()) return;
-    volumeRequested = true;
-    const script = document.createElement("script");
-    script.src = "assets/marca/formas-3d.js?v=5";
-    document.head.append(script);
-    volumeObserver.disconnect();
-  };
-  const volumeObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) inRange.add(entry.target);
-      else inRange.delete(entry.target);
-    }
-    loadVolumes();
-  }, { rootMargin: "380px 0px" });
-  targets.forEach(target => volumeObserver.observe(target));
-  reduced.addEventListener("change", loadVolumes);
-  reducedData.addEventListener("change", loadVolumes);
-  connection?.addEventListener?.("change", loadVolumes);
+  }
+  surface.addEventListener("pointerleave", resetWorkPointer);
+  for (const preference of [reduced, reducedData, connection]) {
+    preference?.addEventListener?.("change", resetWorkPointer);
+  }
 }
