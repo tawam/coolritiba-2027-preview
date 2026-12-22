@@ -295,7 +295,6 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   background: #431b3b;
   border-radius: 70px 3px 3px 3px;
 }
-.festival-film figcaption { margin-top: 10px; color: #ecc9dc; font-size: .86rem; }
 
 .junction { display: grid; grid-template-columns: 1fr 1fr; overflow: clip; background: var(--ink); }
 .junction a {
@@ -334,13 +333,18 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  opacity: .32;
-  transform: translate3d(8%, 9%, 0) rotate(8deg);
-  transition: opacity 640ms var(--glide), transform 720ms var(--glide);
 }
-.junction-person { inset: 8% -5% -8% 25%; }
-.junction-person img { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; }
+.junction-person {
+  top: 1%;
+  left: 18%;
+  width: min(74%, 670px);
+  height: auto;
+  transform: translate3d(calc(12px * var(--work-x, 0)), calc(9px * var(--work-y, 0) - 14px * var(--section-travel, 0)), 0);
+  transition: transform 250ms ease-out;
+}
 .junction-ticket {
+  opacity: .32;
+  transition: opacity 640ms var(--glide), transform 720ms var(--glide);
   top: 25%;
   right: 11%;
   display: grid;
@@ -357,11 +361,11 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
 .junction-ticket i:first-child { background: linear-gradient(var(--ink),var(--ink)) 10% 42% / 57% 13% no-repeat, linear-gradient(var(--ink),var(--ink)) 10% 68% / 35% 8% no-repeat; }
 .junction-ticket i:last-child { border-left: 2px dashed var(--ink); }
 @media (hover:hover) and (pointer:fine) {
-  .junction a:is(:hover,:focus-visible) .junction-person { opacity: .7; transform: translate3d(3%, 0, 0) rotate(-4deg); }
   .junction a:is(:hover,:focus-visible) .junction-ticket { opacity: .62; transform: translate3d(10%, 1%, 0) rotate(12deg); }
 }
-.junction a:is(:hover,:focus-visible) .junction-graphic { transform: translate3d(-6%, 0, 0) rotate(-4deg) scale(1.13); }
+.junction-plan:is(:hover,:focus-visible) .junction-graphic { transform: translate3d(-6%, 0, 0) rotate(-4deg) scale(1.13); }
 .junction strong { font-size: clamp(62px, 11vw, 175px); font-weight: 900; line-height: .76; letter-spacing: -.092em; }
+.junction-live strong { font-size: clamp(50px, 8.6vw, 142px); }
 .junction-label { font-weight: 900; font-size: clamp(.84rem,1.5vw,1.37rem); }
 .junction-arrow { position: absolute; top: clamp(24px, 4vw, 70px); right: var(--gutter); font: 400 clamp(26px, 5vw, 70px)/1 Arial,sans-serif; }
 
@@ -511,7 +515,8 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   .junction a { min-height: clamp(190px, 53vw, 320px); padding: clamp(16px,4vw,30px); gap: 9px; }
   .junction strong { font-size: clamp(40px, 11vw, 73px); }
   .junction-arrow { right: 18px; top: 17px; }
-  .junction-person { inset: 12% -10% -8% 20%; opacity: .25; }
+  .junction-live strong { font-size: clamp(34px, 9vw, 64px); }
+  .junction-person { top: 2%; left: 10%; width: 92%; }
   .junction-ticket { top: 23%; right: 0; width: 31vw; opacity: .23; border-width: 1px; }
   .lineup-grid { grid-template-columns: 1fr; }
   .lineup-display { width: min(79%,360px); justify-self: center; }

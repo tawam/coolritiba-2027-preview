@@ -87,10 +87,13 @@
   background: none;
   transform: translateY(calc(var(--section-travel, 0) * 10px));
 }
-.junction a:is(:hover, :focus-visible) .junction-graphic {
+.junction .junction-plan:is(:hover, :focus-visible) .junction-graphic {
   transform: translate3d(-2%, calc(1% + var(--section-travel, 0) * 10px), 0);
 }
-.junction-live .junction-person { opacity: .87; }
+.junction .junction-live .junction-graphic {
+  transform: translate3d(calc(-10px * var(--work-x, 0)), calc(-7px * var(--work-y, 0) + 10px * var(--section-travel, 0)), 0);
+  transition: transform 250ms ease-out;
+}
 .junction-plan .junction-ticket {
   right: 5%;
   opacity: .94;

@@ -501,7 +501,6 @@ sheet.addEventListener("close", () => {
 const headlineArt = document.querySelector("#headliners-art");
 const headlineWorks = [...headlineArt.querySelectorAll(".headline-work")];
 for (const work of headlineWorks) {
-  const surface = work.querySelector(".work-stage");
   const title = work.querySelector("[data-open-artist]");
   const artist = artistByKey.get(work.dataset.work);
   if (title && artist && hasArtistDialog) {
@@ -512,6 +511,8 @@ for (const work of headlineWorks) {
       showArtist(artist, title);
     });
   }
+}
+for (const surface of document.querySelectorAll(".work-stage, .junction-live")) {
   let position = null;
   let workFrame = 0;
   let coords = [0, 0];
@@ -525,7 +526,8 @@ for (const work of headlineWorks) {
   }
   surface.addEventListener("pointerenter", () => { position = surface.getBoundingClientRect(); });
   surface.addEventListener("pointermove", event => {
-    if (!canMove() || !finePointer.matches || event.pointerType !== "mouse" || !position) return;
+    if (!canMove() || !finePointer.matches || event.pointerType !== "mouse") return;
+    position ??= surface.getBoundingClientRect();
     coords = [clamp(2 * (event.clientX - position.left) / position.width - 1,-1,1),
       clamp(2 * (event.clientY - position.top) / position.height - 1,-1,1)];
     requestWorkPaint();
