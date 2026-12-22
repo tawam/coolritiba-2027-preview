@@ -3,6 +3,24 @@
 html:not(.faq-interativo) .eael-adv-accordion .eael-accordion-content { display: block; }
 .faq-interativo .elementor-nav-menu--dropdown[aria-hidden="false"] { max-height: 72svh; }
 
+.faq-event-logo {
+  filter: brightness(0) saturate(100%) invert(78%) sepia(97%) saturate(1569%) hue-rotate(357deg) brightness(106%) contrast(103%);
+}
+.faq-event-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 .65em;
+  margin: 0;
+  color: #fff;
+  font: 900 clamp(.55rem, 1.1vw, .75rem)/1.2 "Roboto", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.faq-event-date span { white-space: nowrap; }
+.faq-event-date span[aria-hidden] { color: #ffd011; }
+
 @media (min-width: 1025px) {
   .elementor-location-header .elementor-element.elementor-widget-nav-menu > .elementor-widget-container {
     background-color: #b00046;
