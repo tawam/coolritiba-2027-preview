@@ -418,19 +418,6 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   background: var(--ink);
   padding-block: clamp(57px, 10vw, 146px);
 }
-.visit::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -12%;
-  bottom: -57%;
-  width: 69%;
-  aspect-ratio: 1;
-  border: 1px solid #c382c3;
-  border-radius: 51%;
-  box-shadow: 0 0 0 35px #2b1830, 0 0 0 36px #8f5d91;
-  transform: translate3d(0, calc(var(--section-travel,0) * -72px), 0);
-}
 .visit-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(25px, 7vw, 108px); }
 .visit h2 { font-size: clamp(62px, 8vw, 133px); }
 .visit h2 em { display: block; color: #ff8eb9; font-size: .83em; font-style: normal; white-space: nowrap; }
