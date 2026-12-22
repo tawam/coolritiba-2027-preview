@@ -97,7 +97,7 @@
 }
 
 .info-intro__copy > p:last-child { margin: 0; max-width: 35rem; font-size: clamp(1rem, 2vw, 1.35rem); }
-.info-stamp { width: 100%; height: auto; transform: rotate(8deg); }
+.info-stamp { width: 100%; height: auto; }
 .info-kicker { font-size: .8rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
 .info-intro .info-kicker { margin: 0; }
 

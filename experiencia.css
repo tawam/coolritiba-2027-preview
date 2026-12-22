@@ -400,7 +400,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   overflow: clip;
   aspect-ratio: .9;
   border-radius: 50% 50% 4% 4% / 38% 38% 4% 4%;
-  background: #ff0362 url("assets/marca/dez-anos.svg") center / cover no-repeat;
+  background: #ff0362 url("assets/marca/kv-horizontal.svg") center / cover no-repeat;
 }
 .lineup-picture { position: absolute; inset: 6% 4% 1%; }
 .lineup-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
@@ -469,7 +469,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: 46% 46% 4% 4% / 32% 32% 4% 4%;
-  background: #831453 url("assets/marca/dez-anos.svg") center / cover no-repeat;
+  background: #831453 url("assets/marca/kv-horizontal.svg") center / cover no-repeat;
 }
 .sheet-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .sheet-copy { padding: 25px 8px 12px 0; }

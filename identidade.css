@@ -1,23 +1,14 @@
 .event-mark {
   display: block;
-  top: 4%;
-  width: min(86vw, 1350px);
-  height: calc(var(--screen) * .82);
+  inset: 0 auto auto 50%;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  opacity: .92;
-  overflow: visible;
-  --kv-start: #ff1673;
-  --kv-end: #96379b;
-  transform: translate3d(calc(-50% - 26px * var(--x)), calc(12px * var(--y) - 46px * var(--travel)), 0) rotate(-7deg);
+  opacity: .73;
+  transform: translate3d(calc(-50% - 14px * var(--x)), calc(10px * var(--y) - 21px * var(--travel)), 0) scale(1.12);
 }
-.kv-start { stop-color: var(--kv-start); }
-.kv-end { stop-color: var(--kv-end); }
-.event-mark stop { transition: stop-color 820ms var(--glide); }
-.event-mark .mark-tens { transform: translate(calc(-17px * var(--x)), calc(-17px * var(--y))); }
-.event-mark .mark-years { transform: translate(calc(20px * var(--x)), calc(16px * var(--y))); }
 .intro[data-art="tove"] .intro-stage { background: #f2d4ea; --doodle-color: #5c286c; }
 .intro-stage { transition-duration: 820ms; }
-.intro[data-art="tove"] .event-mark { --kv-start: #ffab4d; --kv-end: #fa477f; }
 .intro-act {
   opacity: 0;
   transition: opacity 820ms var(--glide);
@@ -63,15 +54,11 @@
 .menu-sheet::before {
   content: "";
   position: absolute;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  width: clamp(180px, 34vw, 510px);
-  aspect-ratio: .707;
-  right: -5%;
-  bottom: -19%;
-  background: url("assets/marca/dez-anos.svg") center / contain no-repeat;
+  background: url("assets/marca/kv-horizontal.svg") center / cover no-repeat;
   opacity: .20;
-  transform: rotate(-16deg);
 }
 .menu-sheet { isolation: isolate; }
 
@@ -153,35 +140,23 @@
   --work-x: 0;
   --work-y: 0;
 }
-.work-jao { --stage-color: #ff9f87; --work-left: #ffd011; --work-right: #ff3685; --glow: #ffcf40; }
-.work-tove { --stage-color: #ad87c9; --work-left: #ff81ba; --work-right: #7dfff0; --glow: #fedd70; }
+.work-jao { --stage-color: #ff9f87; }
+.work-tove { --stage-color: #ad87c9; }
 .work-form {
   position: absolute;
   z-index: -1;
-  height: auto;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  opacity: .82;
   pointer-events: none;
+  transform: translate3d(calc(-18px * var(--work-x)), calc(-11px * var(--work-y) - 9px * var(--section-travel, 0)), 0);
   transition: transform 270ms ease-out;
 }
-.work-form-left {
-  width: 48%;
-  top: 16%;
-  left: 0;
-  fill: var(--work-left);
-  transform: translate(calc(-22px * var(--work-x)), calc(-16px * var(--work-y) - 26px * var(--section-travel, 0))) rotate(-14deg);
-}
-.work-form-right {
-  width: 64%;
-  top: 38%;
-  right: -9%;
-  fill: var(--work-right);
-  transform: translate(calc(-12px * var(--work-x)), calc(-9px * var(--work-y) + 18px * var(--section-travel, 0))) rotate(15deg);
-}
-.work-tove .work-form-left { top: 35%; left: -3%; }
-.work-tove .work-form-right { top: 15%; right: -8%; width: 55%; }
 .work-portrait { position: absolute; left: 50%; max-width: none; height: 113%; width: auto; top: 8%; transform: translate3d(calc(-50% + 15px * var(--work-x)),calc(13px * var(--work-y)),0); transition: transform 250ms ease-out; }
 .work-jao .work-portrait { height: 142%; left: 51%; top: 6%; }
 .work-tove .work-portrait { height: 109%; top: 6%; mask-image: linear-gradient(#000 79%,transparent 96%); }
-.work-stage::after { content: ""; position: absolute; inset: auto -3% -23% auto; z-index: -1; width: 43%; aspect-ratio: 1; border-radius: 50% 0 0 50%; background: color-mix(in srgb, var(--glow), transparent 58%); transform: translate3d(calc(-9px * var(--work-x)),calc(16px * var(--work-y)),0); }
 .work-info {
   display: flex;
   justify-content: space-between;
@@ -222,23 +197,16 @@
   pointer-events: none;
 }
 .manifest-shape {
-  width: clamp(142px, 22vw, 320px);
-  aspect-ratio: 1.2;
+  width: clamp(170px, 28vw, 420px);
   margin-inline: clamp(12px, 7.5vw, 126px) auto;
   margin-bottom: clamp(9px, 1.1vw, 16px);
 }
-.headliners-shape { width: min(100%, clamp(68px, 13vw, 174px)); aspect-ratio: 1; }
+.headliners-shape { width: min(100%, clamp(68px, 13vw, 174px)); }
 .brand-shape {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-}
-.manifest-shape .brand-shape {
-  transform: translateY(calc(-18% * var(--section-travel, 0))) rotate(calc(-13deg + 25deg * var(--section-travel, 0)));
-}
-.headliners-shape .brand-shape {
-  transform: translateY(calc(-14% * var(--section-travel, 0))) rotate(calc(12deg - 38deg * var(--section-travel, 0)));
+  height: auto;
+  transform: translateY(calc(-14% * var(--section-travel, 0)));
 }
 .finale-scene .anniversary-grid {
   position: absolute;
@@ -267,11 +235,11 @@
 }
 .visit-anniversary {
   z-index: -1;
-  left: max(-10vw, calc((100% - 2040px) / 2));
+  left: 50%;
   top: 50%;
-  width: min(84vw, 1300px);
-  opacity: .34;
-  transform: translate3d(calc(var(--section-travel,0) * 54px), calc(-43% - var(--section-travel,0) * 90px), 0) rotate(-12deg);
+  width: max(144%, 78rem);
+  opacity: .23;
+  transform: translate3d(calc(-50% + var(--section-travel,0) * 54px), calc(-43% - var(--section-travel,0) * 50px), 0);
 }
 .follow {
   --footer-paper: #efbddb;
@@ -290,10 +258,10 @@
 .finale-anniversary {
   z-index: -1;
   left: 50%;
-  top: 13%;
-  width: min(92vw, 1420px);
-  opacity: .87;
-  transform: translate3d(calc(-50% + 34px * var(--finale-x)), calc(24px * var(--finale-y) - 45px * var(--section-travel,0)), 0) rotate(-9deg);
+  top: 19%;
+  width: max(142%, 73rem);
+  opacity: .66;
+  transform: translate3d(calc(-50% + 34px * var(--finale-x)), calc(24px * var(--finale-y) - 30px * var(--section-travel,0)), 0);
   transition: transform 270ms ease-out;
 }
 .finale-avatar {
@@ -380,7 +348,6 @@
 }
 @media (max-width: 640px) {
   .headliners-heading h2 { font-size: clamp(46px, 12vw, 56px); }
-  .event-mark { width: min(124vw, 715px); height: min(57vh, 425px); top: 4%; }
   .intro-act-tove { width: clamp(325px, 91vw, 555px); top: 23%; }
   .intro-controls { gap: 7px; }
   .intro-edition { font-size: .76rem; }
@@ -389,8 +356,7 @@
   .graphic-pause { min-width: 44px; }
   .headline-works { grid-template-columns: 1fr; gap: 25px; }
   .work-tove { margin-top: 0; }
-  .visit-anniversary { top: 29%; left: -23%; width: 127%; opacity: .29; }
-  .finale-anniversary { top: 8%; width: 112%; }
+  .visit-anniversary { top: 33%; }
   .finale-avatar { width: min(92vw, 600px); }
   .site-end { width: calc(100% - 16px); padding-inline: 19px 25px; }
   .site-end::before { inset-inline-end: 6px; box-shadow: inset 0 3px 0 rgb(255 255 255 / .54), 5px 8px 0 var(--footer-side), 7px 10px 0 var(--ink); }

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 840">
+  <defs>
+      <!-- Modular paths from cool10anos.ai, PDF-compatible artwork. -->
+      <path id="kv-one" d="M0 0H315.708L315.709 396.703H105.236V161.576H0Z"/>
+      <path id="kv-zero" d="M514.134 0C404.546 0 315.709 88.839 315.709 198.426C315.709 308.013 404.546 396.851 514.134 396.851H643.465C753.052 396.851 841.89 308.013 841.89 198.426C841.89 88.839 753.052 0 643.465 0Z"/>
+      <path id="kv-a" d="M0 396.85H420.945L210.472 0Z"/>
+      <path id="kv-n" d="M420.945 0V396.85H841.89Z"/>
+      <path id="kv-o" d="M841.89 198.425C841.89 88.838 936.122 0 1052.362 0C1168.604 0 1262.835 88.838 1262.835 198.425C1262.835 308.012 1168.604 396.85 1052.362 396.85C936.122 396.85 841.89 308.012 841.89 198.425Z"/>
+      <path id="kv-s-top" d="M1362.048 0C1307.254 0 1262.835 44.419 1262.835 99.212C1262.835 154.006 1307.254 198.425 1362.048 198.425H1683.78V0Z"/>
+      <path id="kv-s-bottom" d="M1262.835 198.425V396.85H1584.567C1639.361 396.85 1683.78 352.431 1683.78 297.638C1683.78 242.844 1639.361 198.425 1584.567 198.425Z"/>
+      <linearGradient id="kv-rose-down" x2="0%" y2="100%">
+        <stop stop-color="#ff0362"/><stop offset="1" stop-color="#96379b"/>
+      </linearGradient>
+      <linearGradient id="kv-rose-up" href="#kv-rose-down" x1="0%" y1="100%" x2="0%" y2="0%"/>
+      <symbol id="kv-ten" viewBox="0 0 842 397">
+        <rect width="842" height="397" fill="url(#kv-rose-up)"/>
+        <use href="#kv-one" fill="url(#kv-rose-down)"/><use href="#kv-zero" fill="url(#kv-rose-down)"/>
+      </symbol>
+      <symbol id="kv-anos" viewBox="0 0 1684 397">
+        <rect width="1684" height="397" fill="url(#kv-rose-down)"/>
+        <use href="#kv-a" fill="url(#kv-rose-up)"/><use href="#kv-n" fill="url(#kv-rose-up)"/>
+        <use href="#kv-o" fill="url(#kv-rose-up)"/><use href="#kv-s-top" fill="url(#kv-rose-up)"/><use href="#kv-s-bottom" fill="url(#kv-rose-down)"/>
+      </symbol>
+      <symbol id="kv-anniversary" viewBox="0 0 2526 397">
+        <use href="#kv-ten" width="842" height="397"/><use href="#kv-anos" x="842" width="1684" height="397"/>
+      </symbol>
+      <symbol id="kv-card-ten" viewBox="0 0 840 840">
+        <use href="#kv-ten" x="-62" y="-36" width="964" height="455"/>
+        <use href="#kv-anos" x="-570" y="419" width="1929" height="455"/>
+      </symbol>
+      <symbol id="kv-card-anos" viewBox="0 0 840 840">
+        <use href="#kv-anos" x="-370" y="-34" width="1929" height="455"/>
+        <use href="#kv-ten" x="-85" y="421" width="964" height="455"/>
+      </symbol>
+  </defs>
+  <use href="#kv-card-ten" width="840" height="840"/>
+</svg>

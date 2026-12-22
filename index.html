@@ -10,10 +10,10 @@
   <title>Coolritiba · 10 anos na Pedreira</title>
   <link rel="icon" href="assets/marca/dez-anos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="artes.css?v=3.3">
-  <link rel="stylesheet" href="experiencia.css?v=7">
-  <link rel="stylesheet" href="identidade.css?v=11">
+  <link rel="stylesheet" href="experiencia.css?v=8">
+  <link rel="stylesheet" href="identidade.css?v=12">
   <link rel="stylesheet" href="icones.css">
-  <link rel="stylesheet" href="campanha-rosa.css?v=6">
+  <link rel="stylesheet" href="campanha-rosa.css?v=7">
   <script src="experiencia.js?v=13" defer></script>
 </head>
 <body class="experience">
@@ -31,16 +31,28 @@
         <stop stop-color="#ff0362"/><stop offset="1" stop-color="#96379b"/>
       </linearGradient>
       <linearGradient id="kv-rose-up" href="#kv-rose-down" x1="0%" y1="100%" x2="0%" y2="0%"/>
-      <linearGradient id="kv-rose-diagonal" href="#kv-rose-down" x2="100%" y2="100%"/>
-      <symbol id="kv-anniversary" viewBox="0 0 1684 946">
-        <g transform="translate(208 0) scale(1.506)"><use href="#kv-one"/><use href="#kv-zero"/></g>
-        <g transform="translate(0 549)"><use href="#kv-a"/><use href="#kv-n"/><use href="#kv-o"/><use href="#kv-s-top"/><use href="#kv-s-bottom"/></g>
+      <symbol id="kv-ten" viewBox="0 0 842 397">
+        <rect width="842" height="397" fill="url(#kv-rose-up)"/>
+        <use href="#kv-one" fill="url(#kv-rose-down)"/><use href="#kv-zero" fill="url(#kv-rose-down)"/>
       </symbol>
-      <linearGradient id="kv-grid-color" x2="100%" y2="100%">
-        <stop stop-color="#f9b5e4"/><stop offset="1" stop-color="#df5198"/>
-      </linearGradient>
-      <pattern id="kv-diagonal-grid" width="172" height="108" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
-        <use href="#kv-anniversary" x="18" y="13" width="136" height="79" fill="url(#kv-grid-color)"/>
+      <symbol id="kv-anos" viewBox="0 0 1684 397">
+        <rect width="1684" height="397" fill="url(#kv-rose-down)"/>
+        <use href="#kv-a" fill="url(#kv-rose-up)"/><use href="#kv-n" fill="url(#kv-rose-up)"/>
+        <use href="#kv-o" fill="url(#kv-rose-up)"/><use href="#kv-s-top" fill="url(#kv-rose-up)"/><use href="#kv-s-bottom" fill="url(#kv-rose-down)"/>
+      </symbol>
+      <symbol id="kv-anniversary" viewBox="0 0 2526 397">
+        <use href="#kv-ten" width="842" height="397"/><use href="#kv-anos" x="842" width="1684" height="397"/>
+      </symbol>
+      <symbol id="kv-card-ten" viewBox="0 0 840 840">
+        <use href="#kv-ten" x="-62" y="-36" width="964" height="455"/>
+        <use href="#kv-anos" x="-570" y="419" width="1929" height="455"/>
+      </symbol>
+      <symbol id="kv-card-anos" viewBox="0 0 840 840">
+        <use href="#kv-anos" x="-370" y="-34" width="1929" height="455"/>
+        <use href="#kv-ten" x="-85" y="421" width="964" height="455"/>
+      </symbol>
+      <pattern id="kv-horizontal-grid" width="246" height="38.6635" patternUnits="userSpaceOnUse">
+        <use href="#kv-anniversary" width="246" height="38.6635"/>
       </pattern>
     </defs>
   </svg>
@@ -77,17 +89,10 @@
             <path d="M-80 142C72 37 223 51 334 148s265 52 354-42 230-119 319-64 275 119 485 48"/>
           </g>
         </svg>
-        <svg class="intro-lockup event-mark" viewBox="0 0 1684 946" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="anniversary-wash" x2="100%" y2="100%"><stop class="kv-start"/><stop class="kv-end" offset="1"/></linearGradient>
-            <linearGradient id="anniversary-wash-back" x2="0%" y2="100%"><stop class="kv-end"/><stop class="kv-start" offset="1"/></linearGradient>
-          </defs>
-          <g class="mark-tens"><g transform="translate(208 0) scale(1.506)">
-            <use href="#kv-one" fill="url(#anniversary-wash)"/><use href="#kv-zero" fill="url(#anniversary-wash-back)"/>
-          </g></g>
-          <g class="mark-years"><g transform="translate(0 549)">
-            <use href="#kv-a" fill="url(#anniversary-wash-back)"/><use href="#kv-n" fill="url(#anniversary-wash)"/><use href="#kv-o" fill="url(#anniversary-wash-back)"/><use href="#kv-s-top" fill="url(#anniversary-wash)"/><use href="#kv-s-bottom" fill="url(#anniversary-wash-back)"/>
-          </g></g>
+        <svg class="intro-lockup event-mark" viewBox="0 0 2400 970" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <use href="#kv-anniversary" x="-240" width="3100" height="487"/>
+          <use href="#kv-anos" x="-220" y="487" width="2050" height="483"/>
+          <use href="#kv-ten" x="1830" y="487" width="1024" height="483"/>
         </svg>
         <figure class="intro-act intro-act-anitta" data-hero-artist="anitta" data-hero-name="Anitta" data-active><img src="assets/atracoes/anitta-r01.webp" fetchpriority="high" alt="Retrato de Anitta."></figure>
         <figure class="intro-act intro-act-tove" data-hero-artist="tove" data-hero-name="Tove Lo" aria-hidden="true"><img src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="Tove Lo canta ao microfone, com figurino prateado."></figure>
@@ -122,7 +127,7 @@
       <div class="wrap manifest-copy">
         <div>
           <div class="shape-stage manifest-shape" aria-hidden="true">
-            <svg class="brand-shape" viewBox="-55 -55 530 510" focusable="false"><use href="#kv-a" fill="#ffad82"/></svg>
+            <svg class="brand-shape" viewBox="0 0 842 397" focusable="false"><use href="#kv-ten"/></svg>
           </div>
           <h2 id="manifest-title">A Pedreira<br><em>canta junto.</em></h2>
         </div>
@@ -140,18 +145,14 @@
     <nav class="junction" aria-label="Escolha por onde explorar">
       <a class="junction-live" href="#atracoes-principais">
         <svg class="junction-graphic" viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <use href="#kv-zero" fill="url(#kv-rose-up)" transform="translate(-170 -248) scale(1.42)"/>
-          <use href="#kv-a" fill="url(#kv-rose-down)" transform="translate(-49 -64) rotate(-12 210 198)"/>
-          <use href="#kv-s-bottom" fill="url(#kv-rose-diagonal)" transform="translate(-1212 136) scale(1.2)"/>
+          <use href="#kv-ten" x="-167" y="-8" width="1060" height="500"/>
         </svg>
         <span class="junction-person" aria-hidden="true"><img src="assets/atracoes/pitty-r01.webp" alt="" loading="lazy" decoding="async"></span>
         <strong>Quem<br>toca.</strong><span class="junction-label">Atrações principais e line-up</span><span class="junction-arrow icon-arrow" aria-hidden="true"></span>
       </a>
       <a class="junction-plan" href="#ingressos">
         <svg class="junction-graphic" viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <use href="#kv-one" fill="url(#kv-rose-up)" transform="translate(169 -213) rotate(13 158 198) scale(1.26)"/>
-          <use href="#kv-n" fill="url(#kv-rose-diagonal)" transform="translate(-285 115) scale(1.26)"/>
-          <use href="#kv-o" fill="url(#kv-rose-down)" transform="translate(-833 -75) scale(1.49)"/>
+          <use href="#kv-anos" x="-625" y="-8" width="2120" height="500"/>
         </svg>
         <span class="junction-ticket" aria-hidden="true"><i></i><i></i></span>
         <strong>Como<br>ir.</strong><span class="junction-label">Ingressos e informações</span><span class="junction-arrow icon-arrow" aria-hidden="true"></span>
@@ -163,70 +164,62 @@
         <header class="headliners-heading">
           <h2 id="headliners-title">Atrações<br><em>principais.</em></h2>
           <div class="shape-stage headliners-shape" aria-hidden="true">
-            <svg class="brand-shape" viewBox="1190 -187 568 568" focusable="false"><use href="#kv-s-top" fill="url(#kv-rose-diagonal)"/></svg>
+            <svg class="brand-shape" viewBox="0 0 1684 397" focusable="false"><use href="#kv-anos"/></svg>
           </div>
         </header>
         <div class="headline-works" id="headliners-art">
           <article class="headline-work work-guest work-anitta" data-work="anitta">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
-              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-ten"/></svg>
               <img class="work-portrait" src="assets/atracoes/anitta-r01.webp" alt="" decoding="async">
             </div>
             <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="anitta">Anitta <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-guest work-pitty" data-work="pitty">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
-              <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-anos"/></svg>
               <img class="work-portrait" src="assets/atracoes/pitty-r01.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="https://www.instagram.com/p/DgxH5sPJm6b/" data-open-artist="pitty">Pitty <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-guest work-vanessa-da-mata" data-work="vanessa-da-mata">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="841.89 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-o"/></svg>
-              <svg class="work-form work-form-right" viewBox="1262.835 0 421 198.5" aria-hidden="true" focusable="false"><use href="#kv-s-top"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-ten"/></svg>
               <img class="work-portrait" src="assets/atracoes/vanessa-da-mata-r01.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="vanessa-da-mata">Vanessa da Mata <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-guest work-emicida" data-work="emicida">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
-              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-anos"/></svg>
               <img class="work-portrait" src="assets/atracoes/emicida-r01.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="emicida">Emicida <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-tove" data-work="tove">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
-              <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-anos"/></svg>
               <img class="work-portrait" src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="https://www.instagram.com/tovelo/p/DgsRaZxPlq4/" data-open-artist="tove">Tove Lo <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-jao" data-work="jao">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
-              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-ten"/></svg>
               <img class="work-portrait" src="assets/atracoes/jao-r01.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="https://www.instagram.com/p/Dgsv1n7JHWy/" data-open-artist="jao">Jão <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-guest work-luisa-sonza" data-work="luisa-sonza">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
-              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-ten"/></svg>
               <img class="work-portrait" src="assets/atracoes/luisa-sonza-r01.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="#lineup-domingo" data-open-artist="luisa-sonza">Luísa Sonza <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-guest work-jota-quest" data-work="jota-quest">
             <div class="work-stage">
-              <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
-              <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
+              <svg class="work-form work-texture" viewBox="0 0 840 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#kv-card-anos"/></svg>
               <img class="work-portrait" src="assets/atracoes/jota-quest-r01.webp" alt="" loading="lazy" decoding="async">
             </div>
             <div class="work-info"><h3><a href="#lineup-domingo" data-open-artist="jota-quest">Jota Quest <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
@@ -292,9 +285,8 @@
     </section>
 
     <section class="visit chapter" id="ingressos" aria-labelledby="visit-title">
-      <svg class="chapter-anniversary visit-anniversary" viewBox="0 0 1684 946" aria-hidden="true" focusable="false">
-          <defs><linearGradient id="visit-color" x2="100%" y2="100%"><stop stop-color="#ff74ad"/><stop offset="1" stop-color="#96379b"/></linearGradient></defs>
-          <use href="#kv-anniversary" fill="url(#visit-color)"/>
+      <svg class="chapter-anniversary visit-anniversary" viewBox="0 0 2526 397" aria-hidden="true" focusable="false">
+          <use href="#kv-anniversary"/>
         </svg>
       <div class="wrap visit-layout">
         <header>
@@ -320,10 +312,9 @@
 
   <footer class="follow chapter" id="redes" aria-labelledby="follow-title">
         <div class="finale-scene">
-          <svg class="anniversary-grid" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#kv-diagonal-grid)"/></svg>
-          <svg class="chapter-anniversary finale-anniversary" viewBox="0 0 1684 946" aria-hidden="true" focusable="false">
-          <defs><linearGradient id="finale-color" x2="100%" y2="100%"><stop stop-color="#ff267e"/><stop offset="1" stop-color="#a84bb2"/></linearGradient></defs>
-          <use href="#kv-anniversary" fill="url(#finale-color)"/>
+          <svg class="anniversary-grid" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#kv-horizontal-grid)"/></svg>
+          <svg class="chapter-anniversary finale-anniversary" viewBox="0 0 2526 397" aria-hidden="true" focusable="false">
+          <use href="#kv-anniversary"/>
         </svg>
           <div class="finale-avatar"><img src="assets/atracoes/avatar-r01.webp" width="1122" height="1402" loading="lazy" alt="Mulher sorrindo, com cabelo cacheado e óculos coloridos."><svg viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="lente-esq"><path d="M353 482Q355 444 411 442Q472 436 505 455Q538 475 516 531Q498 591 424 601Q375 610 359 563Q341 520 353 482Z"/></clipPath><clipPath id="lente-dir"><path d="M616 451Q630 424 695 413Q756 403 776 439Q795 481 775 531Q756 573 692 571Q647 577 626 537Q601 491 616 451Z"/></clipPath>
           <image id="lens-signature" href="assets/marca/coolritiba.svg" x="251" y="-653" width="396" height="116"/>
