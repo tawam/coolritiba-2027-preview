@@ -1,0 +1,4 @@
+.eael-adv-accordion .eael-accordion-content[hidden] { display: none; }
+.eael-adv-accordion .eael-accordion-content.show-this,
+html:not(.faq-interativo) .eael-adv-accordion .eael-accordion-content { display: block; }
+.faq-interativo .elementor-nav-menu--dropdown[aria-hidden="false"] { max-height: 72svh; }
