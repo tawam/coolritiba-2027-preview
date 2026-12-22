@@ -107,7 +107,6 @@
   opacity: .63;
 }
 .headliners-heading h2 em { color: #ff94c2; }
-.headliners-shape { outline: 2px solid var(--paper); }
 .work-stage { background-image: linear-gradient(145deg, var(--stage-flash, #ff1e80), transparent 70%); }
 .work-jao { --stage-color: #9d0051; --stage-flash: #ff2985; }
 .work-tove { --stage-color: #fc0670; --stage-flash: #af126f; }
@@ -222,7 +221,6 @@
     margin-bottom: 0;
   }
   .headliners-heading h2 { font-size: clamp(64px, 6.1vw, 103px); }
-  .headliners-shape { width: min(100%, 126px); }
   .lineup-grid { grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr); }
   .lineup-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

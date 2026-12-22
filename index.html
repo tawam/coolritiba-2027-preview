@@ -11,9 +11,9 @@
   <link rel="icon" href="assets/marca/dez-anos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="artes.css?v=3.3">
   <link rel="stylesheet" href="experiencia.css?v=8">
-  <link rel="stylesheet" href="identidade.css?v=12">
+  <link rel="stylesheet" href="identidade.css?v=13">
   <link rel="stylesheet" href="icones.css">
-  <link rel="stylesheet" href="campanha-rosa.css?v=7">
+  <link rel="stylesheet" href="campanha-rosa.css?v=8">
   <script src="experiencia.js?v=13" defer></script>
 </head>
 <body class="experience">
@@ -43,6 +43,17 @@
       <symbol id="kv-anniversary" viewBox="0 0 2526 397">
         <use href="#kv-ten" width="842" height="397"/><use href="#kv-anos" x="842" width="1684" height="397"/>
       </symbol>
+      <symbol id="kv-ten-shapes" viewBox="0 0 842 397">
+        <use href="#kv-one" fill="url(#kv-rose-down)"/><use href="#kv-zero" fill="url(#kv-rose-up)"/>
+      </symbol>
+      <symbol id="kv-anos-shapes" viewBox="0 0 1684 397">
+        <use href="#kv-a" fill="url(#kv-rose-down)"/><use href="#kv-n" fill="url(#kv-rose-up)"/>
+        <use href="#kv-o" fill="url(#kv-rose-down)"/><use href="#kv-s-top" fill="url(#kv-rose-up)"/><use href="#kv-s-bottom" fill="url(#kv-rose-down)"/>
+      </symbol>
+      <symbol id="kv-anniversary-shapes" viewBox="0 0 2526 397">
+        <use href="#kv-ten-shapes" width="842" height="397"/>
+        <use href="#kv-anos-shapes" x="842" width="1684" height="397"/>
+      </symbol>
       <symbol id="kv-card-ten" viewBox="0 0 840 840">
         <use href="#kv-ten" x="-62" y="-36" width="964" height="455"/>
         <use href="#kv-anos" x="-570" y="419" width="1929" height="455"/>
@@ -52,7 +63,7 @@
         <use href="#kv-ten" x="-85" y="421" width="964" height="455"/>
       </symbol>
       <pattern id="kv-horizontal-grid" width="246" height="38.6635" patternUnits="userSpaceOnUse">
-        <use href="#kv-anniversary" width="246" height="38.6635"/>
+        <use href="#kv-anniversary-shapes" width="246" height="38.6635"/>
       </pattern>
     </defs>
   </svg>
@@ -89,10 +100,9 @@
             <path d="M-80 142C72 37 223 51 334 148s265 52 354-42 230-119 319-64 275 119 485 48"/>
           </g>
         </svg>
-        <svg class="intro-lockup event-mark" viewBox="0 0 2400 970" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <use href="#kv-anniversary" x="-240" width="3100" height="487"/>
-          <use href="#kv-anos" x="-220" y="487" width="2050" height="483"/>
-          <use href="#kv-ten" x="1830" y="487" width="1024" height="483"/>
+        <svg class="intro-lockup event-mark" viewBox="0 0 1684 942" aria-hidden="true" focusable="false">
+          <use href="#kv-ten-shapes" x="264" width="1156" height="545"/>
+          <use href="#kv-anos-shapes" y="545" width="1684" height="397"/>
         </svg>
         <figure class="intro-act intro-act-anitta" data-hero-artist="anitta" data-hero-name="Anitta" data-active><img src="assets/atracoes/anitta-r01.webp" fetchpriority="high" alt="Retrato de Anitta."></figure>
         <figure class="intro-act intro-act-tove" data-hero-artist="tove" data-hero-name="Tove Lo" aria-hidden="true"><img src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="Tove Lo canta ao microfone, com figurino prateado."></figure>
@@ -127,7 +137,7 @@
       <div class="wrap manifest-copy">
         <div>
           <div class="shape-stage manifest-shape" aria-hidden="true">
-            <svg class="brand-shape" viewBox="0 0 842 397" focusable="false"><use href="#kv-ten"/></svg>
+            <svg class="brand-shape" viewBox="0 0 2526 397" focusable="false"><use href="#kv-anniversary-shapes"/></svg>
           </div>
           <h2 id="manifest-title">A Pedreira<br><em>canta junto.</em></h2>
         </div>
@@ -163,9 +173,6 @@
       <div class="wrap">
         <header class="headliners-heading">
           <h2 id="headliners-title">Atrações<br><em>principais.</em></h2>
-          <div class="shape-stage headliners-shape" aria-hidden="true">
-            <svg class="brand-shape" viewBox="0 0 1684 397" focusable="false"><use href="#kv-anos"/></svg>
-          </div>
         </header>
         <div class="headline-works" id="headliners-art">
           <article class="headline-work work-guest work-anitta" data-work="anitta">
@@ -314,7 +321,7 @@
         <div class="finale-scene">
           <svg class="anniversary-grid" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#kv-horizontal-grid)"/></svg>
           <svg class="chapter-anniversary finale-anniversary" viewBox="0 0 2526 397" aria-hidden="true" focusable="false">
-          <use href="#kv-anniversary"/>
+          <use href="#kv-anniversary-shapes"/>
         </svg>
           <div class="finale-avatar"><img src="assets/atracoes/avatar-r01.webp" width="1122" height="1402" loading="lazy" alt="Mulher sorrindo, com cabelo cacheado e óculos coloridos."><svg viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="lente-esq"><path d="M353 482Q355 444 411 442Q472 436 505 455Q538 475 516 531Q498 591 424 601Q375 610 359 563Q341 520 353 482Z"/></clipPath><clipPath id="lente-dir"><path d="M616 451Q630 424 695 413Q756 403 776 439Q795 481 775 531Q756 573 692 571Q647 577 626 537Q601 491 616 451Z"/></clipPath>
           <image id="lens-signature" href="assets/marca/coolritiba.svg" x="251" y="-653" width="396" height="116"/>
