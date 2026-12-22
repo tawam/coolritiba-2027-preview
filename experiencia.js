@@ -7,6 +7,19 @@ const connection = navigator.connection;
 const canMove = () => !reduced.matches && !reducedData.matches && !connection?.saveData;
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
 
+async function readyPortraitIndex(slides, start, step = 1) {
+  const count = slides.length;
+  for (let offset = 0; offset < count; offset++) {
+    const index = ((start + offset * step) % count + count) % count;
+    const portrait = slides[index].querySelector("img");
+    if (!portrait) continue;
+    portrait.loading = "eager";
+    try { await portrait.decode(); } catch { continue; }
+    if (portrait.naturalWidth) return index;
+  }
+  return -1;
+}
+
 const menu = document.querySelector(".festival-menu");
 const menuButton = menu.querySelector("summary");
 menu.addEventListener("click", event => {
@@ -50,29 +63,42 @@ const switchArt = intro.querySelector(".graphic-switch");
 const pauseArt = intro.querySelector(".graphic-pause");
 const heroPortraits = [...intro.querySelectorAll(".intro-act")];
 const portraitCredit = intro.querySelector(".portrait-credit");
-let heroArtist = "jao";
+let heroIndex = heroPortraits.findIndex(portrait => portrait.hasAttribute("data-active"));
+let heroPending = null;
 let heroOnScreen = false;
 let heroPaused = false;
 let heroTimer = 0;
+const canRotateHero = () => heroOnScreen && !heroPaused && !document.hidden && canMove();
 function scheduleHeroArtist() {
-  if (!heroOnScreen || heroPaused || document.hidden || !canMove()) {
+  if (!canRotateHero()) {
     clearTimeout(heroTimer);
     heroTimer = 0;
     return;
   }
-  if (heroTimer) return;
+  if (heroTimer || heroPending) return;
   heroTimer = setTimeout(nextHeroArtist, 2000);
 }
-function nextHeroArtist() {
+function nextHeroArtist(event) {
+  changeHero((heroPending?.index ?? heroIndex) + 1, Boolean(event));
+}
+async function changeHero(index, force = false) {
   clearTimeout(heroTimer);
   heroTimer = 0;
-  heroArtist = heroArtist === "jao" ? "tove" : "jao";
-  intro.dataset.art = heroArtist;
-  portraitCredit.textContent = heroArtist === "jao" ? "Jão" : "Tove Lo";
-  for (const portrait of heroPortraits) {
-    const active = portrait.dataset.heroArtist === heroArtist;
-    portrait.toggleAttribute("data-active", active);
-    portrait.setAttribute("aria-hidden", String(!active));
+  const next = { index };
+  heroPending = next;
+  const readyIndex = await readyPortraitIndex(heroPortraits, index);
+  if (heroPending !== next) return;
+  heroPending = null;
+  if (readyIndex !== -1 && (force || canRotateHero())) {
+    heroIndex = readyIndex;
+    const current = heroPortraits[heroIndex];
+    intro.dataset.art = current.dataset.heroArtist;
+    portraitCredit.textContent = current.dataset.heroName;
+    for (const portrait of heroPortraits) {
+      const active = portrait === current;
+      portrait.toggleAttribute("data-active", active);
+      portrait.setAttribute("aria-hidden", String(!active));
+    }
   }
   scheduleHeroArtist();
 }
@@ -101,6 +127,7 @@ document.addEventListener("visibilitychange", scheduleHeroArtist);
 reduced.addEventListener("change", syncHeroPreference);
 reducedData.addEventListener("change", syncHeroPreference);
 connection?.addEventListener?.("change", syncHeroPreference);
+changeHero(heroIndex, true);
 
 const movingSections = [...document.querySelectorAll(".manifest,.junction,.headliners,.lineup,.visit,.follow")];
 const motion = { x: 0, y: 0, scroll: 0, targetX: 0, targetY: 0, duration: 1 };
@@ -262,14 +289,34 @@ reducedData.addEventListener("change", syncFilm);
 connection?.addEventListener?.("change", syncFilm);
 syncFilm();
 
-const artists = [...document.querySelectorAll(".artist-list [data-artist]")];
 const artworks = document.getElementById("artes-aprovadas").content;
 const cards = new Map([...artworks.querySelectorAll("[data-artist]")].map(entry => [entry.dataset.artist, entry.querySelector(".art")]));
+const artists = [...document.querySelectorAll(".artist-list [data-artist]")].map(row => {
+  const name = row.firstElementChild;
+  const key = row.dataset.artist;
+  const art = cards.get(key);
+  const source = art?.querySelector("img[src], image[href]");
+  return {
+    name: name.dataset.name || name.textContent.trim(),
+    control: name,
+    key,
+    art,
+    source: source?.getAttribute("src") || source?.getAttribute("href") || `assets/atracoes/${key}-r01.webp`,
+    date: row.closest(".lineup-day").querySelector("h3").textContent.trim(),
+    origin: row.dataset.origin,
+    bio: row.querySelector("p")?.textContent,
+    url: name.href,
+    linkLabel: row.dataset.postLabel
+  };
+});
+const artistByKey = new Map(artists.map(artist => [artist.key, artist]));
 const sheet = document.querySelector(".artist-sheet");
 const sheetName = sheet.querySelector("#sheet-name");
 const sheetOrigin = sheet.querySelector(".sheet-origin");
+const sheetDate = sheet.querySelector(".sheet-date");
 const sheetBio = sheet.querySelector(".sheet-bio");
 const sheetLink = sheet.querySelector(".sheet-link");
+const programUrl = sheetLink.href;
 const sheetArt = sheet.querySelector(".sheet-art");
 const lineupPortrait = document.querySelector(".lineup-portrait");
 const picture = lineupPortrait.querySelector(".lineup-picture");
@@ -277,7 +324,7 @@ const caption = lineupPortrait.querySelector("figcaption");
 const lineupPause = document.querySelector(".lineup-pause");
 const lineupMobile = matchMedia("(max-width: 640px)");
 const canObserveLineup = "IntersectionObserver" in window;
-let lineupIndex = artists.findIndex(entry => entry.dataset.artist === lineupPortrait.dataset.preview);
+let lineupIndex = artists.findIndex(artist => artist.key === lineupPortrait.dataset.preview);
 let lineupVisible = false;
 let lineupPaused = false;
 let lineupTimer = 0;
@@ -287,7 +334,7 @@ let fades = [];
 
 const canRotateLineup = () => canObserveLineup && lineupMobile.matches && canMove() && artists.length > 1;
 const shouldRotateLineup = () => canRotateLineup() && lineupVisible && !lineupPaused &&
-  !document.hidden && !sheet.open && !document.activeElement?.matches(".artist-list a:focus-visible");
+  !document.hidden && !sheet.open && !document.activeElement?.matches(".artist-list :focus-visible");
 
 function clearLineupTimer() {
   clearTimeout(lineupTimer);
@@ -302,12 +349,12 @@ function scheduleLineup() {
   }
   if (lineupTimer) return;
   const nextIndex = (lineupIndex + 1) % artists.length;
-  const entry = artists[nextIndex];
-  const ready = loadPortrait(entry);
+  const artist = artists[nextIndex];
+  const ready = loadPortrait(artist);
   const timer = setTimeout(async () => {
     if (shouldRotateLineup()) {
       lineupIndex = nextIndex;
-      await usePortrait(entry, entry.querySelector("a"), { timer, ready });
+      await usePortrait(artist, { timer, ready });
     }
     if (lineupTimer !== timer) return;
     lineupTimer = 0;
@@ -335,35 +382,40 @@ for (const preference of [lineupMobile, reduced, reducedData, connection]) {
 document.addEventListener("visibilitychange", scheduleLineup);
 scheduleLineup();
 
-async function loadPortrait(entry) {
-  const original = cards.get(entry.dataset.artist)?.querySelector("img[src], image[href]");
-  if (!original) return;
+async function loadPortrait(artist) {
   const portrait = new Image();
   portrait.alt = "";
-  portrait.src = original.getAttribute("src") || original.getAttribute("href");
+  portrait.src = artist.source;
   try { await portrait.decode(); } catch { return; }
   return portrait;
 }
 
-async function usePortrait(entry, link, rotation) {
+async function usePortrait(artist, rotation) {
   const request = ++previewRequest;
   if (!rotation) {
-    lineupIndex = artists.indexOf(entry);
+    lineupIndex = artists.indexOf(artist);
     clearLineupTimer();
   }
-  const isCurrent = lineupPortrait.dataset.preview === entry.dataset.artist;
-  const portrait = isCurrent ? null : await (rotation?.ready ?? loadPortrait(entry));
+  const isCurrent = lineupPortrait.dataset.preview === artist.key;
+  if (isCurrent) {
+    if (!rotation) scheduleLineup();
+    return;
+  }
+  const portrait = await (rotation?.ready ?? loadPortrait(artist));
   if (request !== previewRequest) return;
   if (rotation && (lineupTimer !== rotation.timer || !shouldRotateLineup())) return;
   if (!rotation) scheduleLineup();
-  if (!portrait) return;
   const outgoing = [...picture.children]
     .map(image => ({ image, opacity: Number(getComputedStyle(image).opacity) }))
     .sort((a, b) => b.opacity - a.opacity)[0];
   fades.forEach(animation => animation.cancel());
   fades = [];
-  lineupPortrait.dataset.preview = entry.dataset.artist;
-  caption.textContent = link.textContent;
+  lineupPortrait.dataset.preview = artist.key;
+  caption.textContent = artist.name;
+  if (!portrait) {
+    picture.replaceChildren();
+    return;
+  }
   if (!outgoing || !canMove() || !portrait.animate) {
     picture.replaceChildren(portrait);
     return;
@@ -383,14 +435,26 @@ async function usePortrait(entry, link, rotation) {
     // Uma troca mais recente assume as camadas que ainda estão visíveis.
   });
 }
-function showArtist(entry, link, card, trigger = link) {
+function showArtist(artist, trigger) {
   opener = trigger;
-  sheetName.textContent = link.textContent;
-  sheetOrigin.textContent = entry.dataset.origin;
-  sheetBio.textContent = entry.querySelector("p").textContent;
-  sheetLink.href = link.href;
-  sheetLink.querySelector(".sheet-link-label").textContent = entry.dataset.postLabel || "Ver anúncio oficial";
-  const art = card.cloneNode(true);
+  sheetName.textContent = artist.name;
+  sheetDate.textContent = `${artist.date} · Horário a anunciar`;
+  sheetOrigin.textContent = artist.origin || "";
+  sheetOrigin.hidden = !artist.origin;
+  sheetBio.textContent = artist.bio || "";
+  sheetBio.hidden = !artist.bio;
+  sheetLink.href = artist.url || programUrl;
+  sheetLink.querySelector(".sheet-link-label").textContent = artist.linkLabel ||
+    (artist.url ? "Ver anúncio oficial" : "Ver programação oficial");
+  const art = artist.art?.cloneNode(true) || document.createElement("div");
+  if (!artist.art) {
+    art.className = "sheet-portrait";
+    const img = document.createElement("img");
+    img.alt = "";
+    img.src = artist.source;
+    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+    art.append(img);
+  }
   art.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
   sheetArt.replaceChildren(art);
   sheet.showModal();
@@ -398,24 +462,29 @@ function showArtist(entry, link, card, trigger = link) {
   scheduleLineup();
 }
 const hasArtistDialog = typeof sheet.showModal === "function";
-for (const entry of artists) {
-  const link = entry.querySelector("a");
-  const card = cards.get(entry.dataset.artist);
-  link.addEventListener("focus", () => {
-    usePortrait(entry, link);
-    scheduleLineup();
-  });
-  link.addEventListener("blur", () => queueMicrotask(scheduleLineup));
-  link.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse" && finePointer.matches) usePortrait(entry, link);
-  });
-  if (!hasArtistDialog || !card) continue;
-  link.setAttribute("aria-haspopup", "dialog");
-  link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (lineupMobile.matches) usePortrait(entry, link);
-    showArtist(entry, link, card);
+for (const artist of artists) {
+  const label = artist.control;
+  let control = label;
+  if (hasArtistDialog) {
+    control = document.createElement("button");
+    control.type = "button";
+    control.setAttribute("aria-haspopup", "dialog");
+    const arrow = document.createElement("span");
+    arrow.className = "icon-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.append(...label.childNodes);
+    control.append(text, arrow);
+    label.replaceWith(control);
+    control.addEventListener("click", () => {
+      usePortrait(artist);
+      showArtist(artist, control);
+    });
+  }
+  control.addEventListener("focus", () => usePortrait(artist));
+  control.addEventListener("blur", () => queueMicrotask(scheduleLineup));
+  control.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && finePointer.matches) usePortrait(artist);
   });
 }
 sheet.addEventListener("click", event => {
@@ -429,26 +498,20 @@ sheet.addEventListener("close", () => {
   opener?.focus({ preventScroll: true });
   scheduleLineup();
 });
-for (const work of document.querySelectorAll(".headline-work")) {
+const headlineArt = document.querySelector("#headliners-art");
+const headlineWorks = [...headlineArt.querySelectorAll(".headline-work")];
+for (const work of headlineWorks) {
   const surface = work.querySelector(".work-stage");
-  const control = work.querySelector(".work-switch");
   const title = work.querySelector("[data-open-artist]");
-  const entry = artists.find(row => row.dataset.artist === work.dataset.work);
-  const card = cards.get(work.dataset.work);
-  if (entry && card && hasArtistDialog) {
-    const announcement = entry.querySelector("a");
+  const artist = artistByKey.get(work.dataset.work);
+  if (title && artist && hasArtistDialog) {
     title.setAttribute("aria-haspopup", "dialog");
     title.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      showArtist(entry, announcement, card, title);
+      showArtist(artist, title);
     });
   }
-  control.hidden = false;
-  control.addEventListener("click", () => {
-    const lit = work.toggleAttribute("data-lit");
-    control.setAttribute("aria-pressed", String(lit));
-  });
   let position = null;
   let workFrame = 0;
   let coords = [0, 0];
@@ -476,4 +539,98 @@ for (const work of document.querySelectorAll(".headline-work")) {
   for (const preference of [reduced, reducedData, connection]) {
     preference?.addEventListener?.("change", resetWorkPointer);
   }
+}
+
+if (headlineWorks.length > 1) {
+  const controls = document.querySelector(".headliners-controls");
+  const previous = controls.querySelector(".headliners-prev");
+  const next = controls.querySelector(".headliners-next");
+  const pause = controls.querySelector(".headliners-pause");
+  const status = controls.querySelector('[role="status"]');
+  const canObserve = "IntersectionObserver" in window;
+  let current = 0;
+  let visible = false;
+  let paused = false;
+  let timer = 0;
+  let pendingChange = null;
+
+  function selectHeadline(index, trigger) {
+    if (headlineArt.hasAttribute("data-carousel")) headlineArt.toggleAttribute("data-motion", canMove());
+    current = index;
+    headlineWorks.forEach((work, position) => {
+      const active = position === current;
+      work.toggleAttribute("data-current", active);
+      work.inert = !active;
+      if (active) work.removeAttribute("aria-hidden");
+      else work.setAttribute("aria-hidden", "true");
+    });
+    if (trigger) {
+      const artist = headlineWorks[current].querySelector("h3").textContent.trim();
+      status.textContent = `${artist}, ${current + 1} de ${headlineWorks.length}`;
+    }
+  }
+
+  function shouldRotateHeadlines() {
+    return canObserve && canMove() && visible && !paused && !document.hidden &&
+      !sheet.open && !headlineArt.contains(document.activeElement);
+  }
+
+  function scheduleHeadlines() {
+    clearTimeout(timer);
+    if (pendingChange || !shouldRotateHeadlines()) return;
+    timer = setTimeout(() => {
+      if (shouldRotateHeadlines()) changeHeadline(current + 1);
+    }, 6000);
+  }
+
+  async function changeHeadline(index, trigger, step = 1, initial = false) {
+    clearTimeout(timer);
+    const change = { index, manual: Boolean(trigger) };
+    pendingChange = change;
+    if (trigger && headlineArt.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+    const readyIndex = await readyPortraitIndex(headlineWorks, index, step);
+    if (pendingChange !== change) return;
+    pendingChange = null;
+    if (readyIndex !== -1 && !headlineArt.contains(document.activeElement) && (initial || trigger || shouldRotateHeadlines())) {
+      selectHeadline(readyIndex, trigger);
+    }
+    scheduleHeadlines();
+  }
+
+  function updateHeadlinePreferences() {
+    if (!canMove()) headlineArt.removeAttribute("data-motion");
+    pause.hidden = !canObserve || !canMove();
+    scheduleHeadlines();
+  }
+
+  for (const [control, step] of [[previous, -1], [next, 1]]) {
+    control.addEventListener("click", () => {
+      const start = pendingChange?.manual ? pendingChange.index : current;
+      changeHeadline(start + step, control, step);
+    });
+  }
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.textContent = paused ? "Retomar" : "Pausar";
+    scheduleHeadlines();
+  });
+  if (canObserve) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .5;
+      scheduleHeadlines();
+    }, { threshold: .5 });
+    observer.observe(headlineArt);
+  }
+  headlineArt.addEventListener("focusin", scheduleHeadlines);
+  headlineArt.addEventListener("focusout", () => queueMicrotask(scheduleHeadlines));
+  sheet.addEventListener("close", scheduleHeadlines);
+  document.addEventListener("visibilitychange", scheduleHeadlines);
+  for (const preference of [reduced, reducedData, connection]) {
+    preference?.addEventListener?.("change", updateHeadlinePreferences);
+  }
+  selectHeadline(current);
+  headlineArt.setAttribute("data-carousel", "");
+  controls.hidden = false;
+  changeHeadline(current, null, 1, true);
+  updateHeadlinePreferences();
 }

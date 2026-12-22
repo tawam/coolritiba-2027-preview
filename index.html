@@ -10,10 +10,11 @@
   <title>Coolritiba · 10 anos na Pedreira</title>
   <link rel="icon" href="assets/marca/dez-anos.svg" type="image/svg+xml">
   <link rel="stylesheet" href="artes.css?v=3.3">
-  <link rel="stylesheet" href="experiencia.css?v=5">
-  <link rel="stylesheet" href="identidade.css?v=10">
+  <link rel="stylesheet" href="experiencia.css?v=7">
+  <link rel="stylesheet" href="identidade.css?v=11">
   <link rel="stylesheet" href="icones.css">
-  <script src="experiencia.js?v=10" defer></script>
+  <link rel="stylesheet" href="campanha-rosa.css?v=6">
+  <script src="experiencia.js?v=13" defer></script>
 </head>
 <body class="experience">
   <svg class="kv-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -26,6 +27,11 @@
       <path id="kv-o" d="M841.89 198.425C841.89 88.838 936.122 0 1052.362 0C1168.604 0 1262.835 88.838 1262.835 198.425C1262.835 308.012 1168.604 396.85 1052.362 396.85C936.122 396.85 841.89 308.012 841.89 198.425Z"/>
       <path id="kv-s-top" d="M1362.048 0C1307.254 0 1262.835 44.419 1262.835 99.212C1262.835 154.006 1307.254 198.425 1362.048 198.425H1683.78V0Z"/>
       <path id="kv-s-bottom" d="M1262.835 198.425V396.85H1584.567C1639.361 396.85 1683.78 352.431 1683.78 297.638C1683.78 242.844 1639.361 198.425 1584.567 198.425Z"/>
+      <linearGradient id="kv-rose-down" x2="0%" y2="100%">
+        <stop stop-color="#ff0362"/><stop offset="1" stop-color="#96379b"/>
+      </linearGradient>
+      <linearGradient id="kv-rose-up" href="#kv-rose-down" x1="0%" y1="100%" x2="0%" y2="0%"/>
+      <linearGradient id="kv-rose-diagonal" href="#kv-rose-down" x2="100%" y2="100%"/>
       <symbol id="kv-anniversary" viewBox="0 0 1684 946">
         <g transform="translate(208 0) scale(1.506)"><use href="#kv-one"/><use href="#kv-zero"/></g>
         <g transform="translate(0 549)"><use href="#kv-a"/><use href="#kv-n"/><use href="#kv-o"/><use href="#kv-s-top"/><use href="#kv-s-bottom"/></g>
@@ -44,7 +50,7 @@
     <nav class="mast-nav" aria-label="Navegação principal">
       <a href="#manifesto">O festival</a><a href="#line-up">Line-up</a><a href="#ingressos">Planeje a ida</a>
     </nav>
-    <a class="mast-ticket pill" href="#ingressos">Ingressos <span class="icon-arrow" aria-hidden="true"></span></a>
+    <a class="mast-ticket pill" href="https://www.sympla.com.br/evento/festival-coolritiba-2027/3435103?referrer=l.instagram.com">Ingressos <span class="icon-arrow" aria-hidden="true"></span></a>
     <details class="festival-menu">
       <summary aria-label="Menu do festival"><span></span><span></span></summary>
       <div class="menu-sheet">
@@ -62,6 +68,7 @@
   <main id="principal">
     <section class="intro chapter" id="inicio" aria-labelledby="festival-name">
       <div class="intro-stage">
+        <img class="intro-campaign-signature" src="assets/marca/coolritiba.svg" width="325" height="96" alt="" aria-hidden="true">
         <svg class="intro-traces" viewBox="0 0 1440 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none" stroke="currentColor">
             <path d="M-90 588C74 474 185 485 322 579s232 156 389 83 185-216 361-236 278 58 429 181"/>
@@ -82,8 +89,10 @@
             <use href="#kv-a" fill="url(#anniversary-wash-back)"/><use href="#kv-n" fill="url(#anniversary-wash)"/><use href="#kv-o" fill="url(#anniversary-wash-back)"/><use href="#kv-s-top" fill="url(#anniversary-wash)"/><use href="#kv-s-bottom" fill="url(#anniversary-wash-back)"/>
           </g></g>
         </svg>
-        <figure class="intro-act intro-act-jao" data-hero-artist="jao" data-active><img src="assets/atracoes/jao-r01.webp" width="1024" height="1536" fetchpriority="high" alt="Jão canta ao microfone, em um figurino rosa."></figure>
-        <figure class="intro-act intro-act-tove" data-hero-artist="tove" aria-hidden="true"><img src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="Tove Lo canta ao microfone, com figurino prateado."></figure>
+        <figure class="intro-act intro-act-anitta" data-hero-artist="anitta" data-hero-name="Anitta" data-active><img src="assets/atracoes/anitta-r01.webp" fetchpriority="high" alt="Retrato de Anitta."></figure>
+        <figure class="intro-act intro-act-tove" data-hero-artist="tove" data-hero-name="Tove Lo" aria-hidden="true"><img src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="Tove Lo canta ao microfone, com figurino prateado."></figure>
+        <figure class="intro-act intro-act-jao" data-hero-artist="jao" data-hero-name="Jão" aria-hidden="true"><img src="assets/atracoes/jao-r01.webp" width="1024" height="1536" alt="Jão canta ao microfone, em um figurino rosa."></figure>
+        <figure class="intro-act intro-act-luisa" data-hero-artist="luisa-sonza" data-hero-name="Luísa Sonza" aria-hidden="true"><img src="assets/atracoes/luisa-sonza-r01.webp" alt="Retrato de Luísa Sonza."></figure>
         <svg class="intro-doodles" viewBox="0 0 700 650" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <path class="doodle-echo" d="M110 432c49 81 219 90 348 62 91-20 175-74 173-124-1-28-38-43-79-43M108 431c-18-29-2-53 23-70" stroke-width="5"/>
@@ -103,7 +112,7 @@
           <a class="pill pill-pink" href="#line-up">Ver line-up <span aria-hidden="true">↓</span></a>
         </div>
         <div class="intro-controls">
-          <span class="portrait-credit">Jão</span>
+          <span class="portrait-credit">Anitta</span>
           <div class="intro-buttons"><button type="button" class="graphic-switch" hidden><span class="icon-arrow icon-arrow-swap" aria-hidden="true"></span><span>Trocar atração</span></button><button type="button" class="graphic-pause" aria-pressed="false" aria-label="Pausar alternância da abertura" hidden>Ⅱ</button></div>
         </div>
       </div>
@@ -130,12 +139,20 @@
 
     <nav class="junction" aria-label="Escolha por onde explorar">
       <a class="junction-live" href="#atracoes-principais">
-        <span class="junction-graphic" aria-hidden="true"></span>
+        <svg class="junction-graphic" viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <use href="#kv-zero" fill="url(#kv-rose-up)" transform="translate(-170 -248) scale(1.42)"/>
+          <use href="#kv-a" fill="url(#kv-rose-down)" transform="translate(-49 -64) rotate(-12 210 198)"/>
+          <use href="#kv-s-bottom" fill="url(#kv-rose-diagonal)" transform="translate(-1212 136) scale(1.2)"/>
+        </svg>
         <span class="junction-person" aria-hidden="true"><img src="assets/atracoes/pitty-r01.webp" alt="" loading="lazy" decoding="async"></span>
         <strong>Quem<br>toca.</strong><span class="junction-label">Atrações principais e line-up</span><span class="junction-arrow icon-arrow" aria-hidden="true"></span>
       </a>
       <a class="junction-plan" href="#ingressos">
-        <span class="junction-graphic" aria-hidden="true"></span>
+        <svg class="junction-graphic" viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <use href="#kv-one" fill="url(#kv-rose-up)" transform="translate(169 -213) rotate(13 158 198) scale(1.26)"/>
+          <use href="#kv-n" fill="url(#kv-rose-diagonal)" transform="translate(-285 115) scale(1.26)"/>
+          <use href="#kv-o" fill="url(#kv-rose-down)" transform="translate(-833 -75) scale(1.49)"/>
+        </svg>
         <span class="junction-ticket" aria-hidden="true"><i></i><i></i></span>
         <strong>Como<br>ir.</strong><span class="junction-label">Ingressos e informações</span><span class="junction-arrow icon-arrow" aria-hidden="true"></span>
       </a>
@@ -146,30 +163,80 @@
         <header class="headliners-heading">
           <h2 id="headliners-title">Atrações<br><em>principais.</em></h2>
           <div class="shape-stage headliners-shape" aria-hidden="true">
-            <svg class="brand-shape" viewBox="1190 -187 568 568" focusable="false"><use href="#kv-s-top" fill="#7dfff0"/></svg>
+            <svg class="brand-shape" viewBox="1190 -187 568 568" focusable="false"><use href="#kv-s-top" fill="url(#kv-rose-diagonal)"/></svg>
           </div>
         </header>
-        <div class="headline-works">
-          <article class="headline-work work-jao" data-work="jao">
+        <div class="headline-works" id="headliners-art">
+          <article class="headline-work work-guest work-anitta" data-work="anitta">
             <div class="work-stage">
               <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
               <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
-              <img class="work-portrait" src="assets/atracoes/jao-r01.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async">
-              <svg class="work-doodle" viewBox="0 0 520 480" aria-hidden="true"><path d="M39 316C78 394 295 397 427 315c68-42 64-88 39-104m-13 101-38 10 19-34m-306-147-32-14m44-5-16-25" /></svg>
-              <button type="button" class="work-switch" aria-pressed="false" aria-label="Ativar efeito na arte de Jão" hidden>✳</button>
+              <img class="work-portrait" src="assets/atracoes/anitta-r01.webp" alt="" decoding="async">
             </div>
-            <div class="work-info"><h3><a href="https://www.instagram.com/p/Dgsv1n7JHWy/" data-open-artist="jao">Jão <span class="icon-arrow" aria-hidden="true"></span></a></h3><p>Data e horário a anunciar</p></div>
+            <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="anitta">Anitta <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+          <article class="headline-work work-guest work-pitty" data-work="pitty">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
+              <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
+              <img class="work-portrait" src="assets/atracoes/pitty-r01.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="https://www.instagram.com/p/DgxH5sPJm6b/" data-open-artist="pitty">Pitty <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+          <article class="headline-work work-guest work-vanessa-da-mata" data-work="vanessa-da-mata">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="841.89 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-o"/></svg>
+              <svg class="work-form work-form-right" viewBox="1262.835 0 421 198.5" aria-hidden="true" focusable="false"><use href="#kv-s-top"/></svg>
+              <img class="work-portrait" src="assets/atracoes/vanessa-da-mata-r01.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="vanessa-da-mata">Vanessa da Mata <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+          <article class="headline-work work-guest work-emicida" data-work="emicida">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
+              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <img class="work-portrait" src="assets/atracoes/emicida-r01.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="#lineup-sabado" data-open-artist="emicida">Emicida <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-22">Sáb. · 22/05</time><span>Horário a anunciar</span></p></div>
           </article>
           <article class="headline-work work-tove" data-work="tove">
             <div class="work-stage">
               <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
               <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
               <img class="work-portrait" src="assets/atracoes/tove-lo-retrato-v2.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async">
-              <svg class="work-doodle" viewBox="0 0 520 480" aria-hidden="true"><path d="M78 173C163 86 350 122 420 209s-20 154-108 165m-190-31c57 40 199 63 312-10M388 141q10 28 44 31-37 7-41 36-8-28-40-31 34-8 37-36Z" /></svg>
-              <button type="button" class="work-switch" aria-pressed="false" aria-label="Ativar efeito na arte de Tove Lo" hidden>✳</button>
             </div>
             <div class="work-info"><h3><a href="https://www.instagram.com/tovelo/p/DgsRaZxPlq4/" data-open-artist="tove">Tove Lo <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
           </article>
+          <article class="headline-work work-jao" data-work="jao">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
+              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <img class="work-portrait" src="assets/atracoes/jao-r01.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="https://www.instagram.com/p/Dgsv1n7JHWy/" data-open-artist="jao">Jão <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+          <article class="headline-work work-guest work-luisa-sonza" data-work="luisa-sonza">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="0 0 316 397" aria-hidden="true" focusable="false"><use href="#kv-one"/></svg>
+              <svg class="work-form work-form-right" viewBox="315.709 0 526.181 397" aria-hidden="true" focusable="false"><use href="#kv-zero"/></svg>
+              <img class="work-portrait" src="assets/atracoes/luisa-sonza-r01.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="#lineup-domingo" data-open-artist="luisa-sonza">Luísa Sonza <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+          <article class="headline-work work-guest work-jota-quest" data-work="jota-quest">
+            <div class="work-stage">
+              <svg class="work-form work-form-left" viewBox="0 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-a"/></svg>
+              <svg class="work-form work-form-right" viewBox="420.945 0 421 397" aria-hidden="true" focusable="false"><use href="#kv-n"/></svg>
+              <img class="work-portrait" src="assets/atracoes/jota-quest-r01.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="work-info"><h3><a href="#lineup-domingo" data-open-artist="jota-quest">Jota Quest <span class="icon-arrow" aria-hidden="true"></span></a></h3><p><time datetime="2027-05-23">Dom. · 23/05</time><span>Horário a anunciar</span></p></div>
+          </article>
+        </div>
+        <div class="headliners-controls" role="group" aria-label="Controles das atrações principais" hidden>
+          <button class="headliners-prev" type="button" aria-label="Atração anterior" aria-controls="headliners-art">←</button>
+          <button class="headliners-pause" type="button" aria-controls="headliners-art" hidden>Pausar</button>
+          <button class="headliners-next" type="button" aria-label="Próxima atração" aria-controls="headliners-art">→</button>
+          <span class="sr-only" role="status"></span>
         </div>
       </div>
     </section>
@@ -178,15 +245,41 @@
       <div class="wrap lineup-grid">
         <div class="lineup-list" id="atracoes">
           <h2 id="lineup-title">Line-up <span>2027</span></h2>
-          <ul class="artist-list">
-          <li data-artist="tove" data-origin="Suécia" data-post-label="Ver anúncio da turnê"><a href="https://www.instagram.com/tovelo/p/DgsRaZxPlq4/">Tove Lo</a><p hidden>A agenda oficial da turnê de Tove Lo traz o Coolritiba em 23 de maio. O pop sueco encontra o público da Pedreira no domingo.</p></li>
-          <li data-artist="jao" data-origin="Brasil"><a href="https://www.instagram.com/p/Dgsv1n7JHWy/">Jão</a><p hidden>Jão volta a Curitiba para cantar com o público da Pedreira na edição de 10 anos do festival.</p></li>
-          <li data-artist="baiana" data-origin="Brasil"><a href="https://www.instagram.com/p/DguevsXpXZ9/">BaianaSystem</a><p hidden>O BaianaSystem junta a guitarra baiana ao grave dos sound systems. Na edição de 10 anos, essa mistura chega à Pedreira.</p></li>
-          <li data-artist="ze" data-origin="Brasil"><a href="https://www.instagram.com/p/DgvP2BQz_eL/">Zé Ibarra</a><p hidden>O cantor e compositor carioca Zé Ibarra se junta ao line-up dos 10 anos do Coolritiba.</p></li>
-          <li data-artist="rodrigo" data-origin="Brasil"><a href="https://www.instagram.com/p/DgvTxNPz4RX/">Rodrigo Amarante</a><p hidden>Rodrigo Amarante sobe ao palco do Coolritiba com banda completa para a edição de 10 anos.</p></li>
-          <li data-artist="pitty" data-origin="Brasil"><a href="https://www.instagram.com/p/DgxH5sPJm6b/">Pitty</a><p hidden>Pitty está confirmada no Coolritiba de 10 anos.</p></li>
-          <li data-artist="ebony" data-origin="Brasil"><a href="https://www.instagram.com/p/DgxbJTOx3dh/">Ebony</a><p hidden>O rap de Ebony chega à Pedreira na edição de 10 anos do Coolritiba.</p></li>
-        </ul>
+          <div class="lineup-days">
+            <section class="lineup-day" data-day="sabado" aria-labelledby="lineup-sabado">
+              <h3 id="lineup-sabado">Sábado <time datetime="2027-05-22">22 de maio</time></h3>
+              <ul class="artist-list" role="list">
+                <li data-artist="anitta"><span class="lineup-name" data-name="Anitta">Anitta <span class="lineup-show">EQUILIBRIVM TOUR</span></span></li>
+                <li data-artist="pitty" data-origin="Brasil"><a href="https://www.instagram.com/p/DgxH5sPJm6b/">Pitty</a><p hidden>Pitty está confirmada no Coolritiba de 10 anos.</p></li>
+                <li data-artist="vanessa-da-mata"><span class="lineup-name">Vanessa da Mata</span></li>
+                <li data-artist="emicida"><span class="lineup-name">Emicida</span></li>
+                <li data-artist="baiana" data-origin="Brasil"><a href="https://www.instagram.com/p/DguevsXpXZ9/">BaianaSystem</a><p hidden>O BaianaSystem junta a guitarra baiana ao grave dos sound systems. Na edição de 10 anos, essa mistura chega à Pedreira.</p></li>
+                <li data-artist="nanda-tsunami"><span class="lineup-name">Nanda Tsunami</span></li>
+                <li data-artist="ebony" data-origin="Brasil"><a href="https://www.instagram.com/p/DgxbJTOx3dh/">Ebony</a><p hidden>O rap de Ebony chega à Pedreira na edição de 10 anos do Coolritiba.</p></li>
+                <li data-artist="rodrigo" data-origin="Brasil"><a href="https://www.instagram.com/p/DgvTxNPz4RX/">Rodrigo Amarante</a><p hidden>Rodrigo Amarante sobe ao palco do Coolritiba com banda completa para a edição de 10 anos.</p></li>
+                <li data-artist="maneva"><span class="lineup-name">Maneva</span></li>
+                <li data-artist="rael"><span class="lineup-name">Rael</span></li>
+                <li data-artist="ze" data-origin="Brasil"><a href="https://www.instagram.com/p/DgvP2BQz_eL/">Zé Ibarra</a><p hidden>O cantor e compositor carioca Zé Ibarra se junta ao line-up dos 10 anos do Coolritiba.</p></li>
+                <li data-artist="capim-limao"><span class="lineup-name">Capim Limão</span></li>
+              </ul>
+            </section>
+            <section class="lineup-day" data-day="domingo" aria-labelledby="lineup-domingo">
+              <h3 id="lineup-domingo">Domingo <time datetime="2027-05-23">23 de maio</time></h3>
+              <ul class="artist-list" role="list">
+                <li data-artist="tove" data-origin="Suécia" data-post-label="Ver anúncio da turnê"><a href="https://www.instagram.com/tovelo/p/DgsRaZxPlq4/">Tove Lo</a><p hidden>A agenda oficial da turnê de Tove Lo traz o Coolritiba em 23 de maio. O pop sueco encontra o público da Pedreira no domingo.</p></li>
+                <li data-artist="jao" data-origin="Brasil"><a href="https://www.instagram.com/p/Dgsv1n7JHWy/">Jão</a><p hidden>Jão volta a Curitiba para cantar com o público da Pedreira na edição de 10 anos do festival.</p></li>
+                <li data-artist="luisa-sonza"><span class="lineup-name">Luísa Sonza</span></li>
+                <li data-artist="jota-quest"><span class="lineup-name">Jota Quest</span></li>
+                <li data-artist="lagum"><span class="lineup-name">Lagum</span></li>
+                <li data-artist="syon-trio"><span class="lineup-name">Syon Trio</span></li>
+                <li data-artist="2zdinizz"><span class="lineup-name">2ZDinizz</span></li>
+                <li data-artist="vitor-kley"><span class="lineup-name">Vitor Kley</span></li>
+                <li data-artist="o-grilo"><span class="lineup-name">O Grilo</span></li>
+                <li data-artist="giana"><span class="lineup-name">Giana</span></li>
+                <li data-artist="carol-passos"><span class="lineup-name">Carol Passos</span></li>
+              </ul>
+            </section>
+          </div>
         </div>
         <div class="lineup-display">
           <figure class="lineup-portrait" data-preview="baiana" aria-hidden="true">
@@ -210,9 +303,15 @@
           <a class="pill pill-light" href="coolritiba-2027.ics" download>Salvar o festival <span aria-hidden="true">↓</span></a>
         </header>
         <div class="visit-ticket">
-          <article><p class="sale-date" aria-hidden="true">11–13 <span>dez</span></p><div><h3>Passaporte de dois dias</h3><p>Venda exclusiva de <strong>11 a 13 de dezembro de 2026</strong>, das 12h às 23h59 em cada dia, enquanto houver ingressos.</p><a href="passaportes-coolritiba.ics" download>Salvar as datas ↓</a></div></article>
-          <article><p class="sale-date" aria-hidden="true">17 <span>dez</span></p><div><h3>Venda geral</h3><p>A partir de <strong>17 de dezembro de 2026</strong>. Venda exclusiva pela Sympla.</p><a href="abertura-vendas-coolritiba.ics" download>Adicionar ao calendário ↓</a></div></article>
-          <div class="visit-links"><a class="pill pill-pink" href="https://www.instagram.com/reel/DgvdqHmTKOA/" target="_blank" rel="noopener noreferrer">Anúncio oficial <span class="icon-arrow" aria-hidden="true"></span></a><a href="faq/index.html">Perguntas frequentes <span class="icon-arrow" aria-hidden="true"></span></a></div>
+          <article><p class="sale-date" aria-hidden="true">1 <span>dia</span></p><div><h3>Ingresso de um dia</h3><p>Escolha sábado, 22 de maio, ou domingo, 23 de maio. Consulte as opções de Pista e Área VIP na bilheteria oficial.</p></div></article>
+          <article><p class="sale-date" aria-hidden="true">2 <span>dias</span></p><div><h3>Passaporte Coolritiba</h3><p>Um ingresso para os dois dias do festival. Confira os lotes e a disponibilidade na Sympla.</p></div></article>
+          <div class="visit-links">
+            <div class="visit-checkout">
+              <a class="pill pill-pink" href="https://www.sympla.com.br/evento/festival-coolritiba-2027/3435103?referrer=l.instagram.com">Comprar ingressos <span class="icon-arrow" aria-hidden="true"></span></a>
+              <img src="assets/marca/sympla-branca.png" width="930" height="500" alt="Sympla" loading="lazy" decoding="async">
+            </div>
+            <a href="faq/index.html#vendas">Perguntas frequentes <span class="icon-arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -290,7 +389,7 @@
     <div class="sheet-grid">
       <form method="dialog"><button class="close-sheet" aria-label="Fechar ficha" autofocus>×</button></form>
       <div class="sheet-art" aria-hidden="true"></div>
-      <div class="sheet-copy"><p class="sheet-origin"></p><h2 id="sheet-name"></h2><p class="sheet-bio"></p><a class="pill pill-pink sheet-link" href="https://www.instagram.com/festivalcoolritiba/" target="_blank" rel="noopener noreferrer"><span class="sheet-link-label">Ver anúncio oficial</span> <span class="icon-arrow" aria-hidden="true"></span></a></div>
+      <div class="sheet-copy"><p class="sheet-origin" hidden></p><h2 id="sheet-name"></h2><p class="sheet-date"></p><p class="sheet-bio" hidden></p><a class="pill pill-pink sheet-link" href="https://www.sympla.com.br/evento/festival-coolritiba-2027/3435103" target="_blank" rel="noopener noreferrer"><span class="sheet-link-label">Ver programação oficial</span> <span class="icon-arrow" aria-hidden="true"></span></a></div>
     </div>
   </dialog>
 </body>

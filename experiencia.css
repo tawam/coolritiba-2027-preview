@@ -370,7 +370,7 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
 .lineup h2 { font-size: clamp(38px, 5vw, 79px); line-height: .92; font-weight: 900; letter-spacing: -.073em; padding-bottom: .37em; border-bottom: 1px solid #385965; }
 .lineup h2 span { font-size: .46em; color: #345769; vertical-align: .21em; }
 .artist-list { list-style: none; padding: 0; }
-.artist-list a {
+.artist-list :is(a, button) {
   display: flex;
   min-height: 45px;
   align-items: baseline;
@@ -386,12 +386,13 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   letter-spacing: -.064em;
   transition: color 320ms var(--glide), padding-inline 420ms var(--glide);
 }
+.artist-list button { width: 100%; border: 0; background: transparent; text-align: start; }
+.artist-list button .icon-arrow { flex: none; font-size: .6em; }
 .artist-list a::after { content: ""; align-self: center; font-size: .46em; }
-.artist-list a:is(:hover,:focus-visible) { color: #8a1b60; padding-inline-start: .14em; }
+.artist-list :is(a, button):is(:hover,:focus-visible) { color: #8a1b60; padding-inline-start: .14em; }
 .lineup-display { position: relative; min-width: 0; }
 .lineup-pause { position: absolute; right: 12px; bottom: 12px; }
 .lineup-portrait {
-  --portrait-ground: #286979;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -399,24 +400,8 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
   overflow: clip;
   aspect-ratio: .9;
   border-radius: 50% 50% 4% 4% / 38% 38% 4% 4%;
-  background: var(--portrait-ground);
-  transition: background-color 500ms var(--glide);
+  background: #ff0362 url("assets/marca/dez-anos.svg") center / cover no-repeat;
 }
-.lineup-portrait::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12% -15% 4% 10%;
-  border-radius: 58% 0 0 58%;
-  background: rgb(255 255 255 / .2);
-  transform: translate3d(0, calc(var(--section-travel,0) * -36px), 0) rotate(-13deg);
-}
-.lineup-portrait[data-preview="jao"] { --portrait-ground: #a33b6d; }
-.lineup-portrait[data-preview="tove"] { --portrait-ground: #7c2b83; }
-.lineup-portrait[data-preview="ze"] { --portrait-ground: #4a4881; }
-.lineup-portrait[data-preview="rodrigo"] { --portrait-ground: #9d4850; }
-.lineup-portrait[data-preview="pitty"] { --portrait-ground: #7e541f; }
-.lineup-portrait[data-preview="ebony"] { --portrait-ground: #3b507f; }
 .lineup-picture { position: absolute; inset: 6% 4% 1%; }
 .lineup-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .lineup-portrait figcaption { position: relative; justify-self: start; margin: 18px; padding: 5px 9px; color: var(--paper); background: var(--ink); border-radius: 3px; font-weight: 900; transform: rotate(-4deg); }
@@ -477,9 +462,20 @@ button, summary { color: inherit; font: inherit; cursor: pointer; }
 .sheet-grid form { position: absolute; z-index: 2; inset: 14px 15px auto auto; }
 .close-sheet { min-width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); font-size: 23px; line-height: 1; }
 .sheet-art .art-action { display: none; }
+.sheet-portrait {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 46% 46% 4% 4% / 32% 32% 4% 4%;
+  background: #831453 url("assets/marca/dez-anos.svg") center / cover no-repeat;
+}
+.sheet-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .sheet-copy { padding: 25px 8px 12px 0; }
 .sheet-copy h2 { margin: .18em 0; font-size: clamp(2rem, 5vw, 4.8rem); line-height: .92; letter-spacing: -.075em; overflow-wrap: anywhere; }
 .sheet-origin { color: var(--dark-pink); font-weight: 900; }
+.sheet-date { margin-bottom: 12px; font-weight: 750; }
 .sheet-bio { max-width: 37ch; margin-bottom: 18px; }
 
 @media (max-width: 810px) {
