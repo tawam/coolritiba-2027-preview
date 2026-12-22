@@ -2,3 +2,16 @@
 .eael-adv-accordion .eael-accordion-content.show-this,
 html:not(.faq-interativo) .eael-adv-accordion .eael-accordion-content { display: block; }
 .faq-interativo .elementor-nav-menu--dropdown[aria-hidden="false"] { max-height: 72svh; }
+
+@media (min-width: 1025px) {
+  .elementor-location-header .elementor-element.elementor-widget-nav-menu > .elementor-widget-container {
+    background-color: #b00046;
+  }
+
+  .elementor-location-header .elementor-element.elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item:is(:hover, :focus, .highlighted) {
+    color: #ffd011;
+  }
+}
+
+.eael-accordion-content a { color: #ffc0dc; text-decoration: underline; }
+mark.has-vivid-purple-color { --wp--preset--color--vivid-purple: #8738bf; }
